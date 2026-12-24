@@ -22,7 +22,7 @@ student = db.table("students").upsert(
 
 st.caption(f"Signed in as {student['name']}")
 st.button("Log out", on_click=st.logout)
-
+can_post = email in st.secrets.get("POSTERS", [])
 with st.expander("Add a drive"):
     with st.form("add_drive", clear_on_submit=False):
         company = st.text_input("Company")
