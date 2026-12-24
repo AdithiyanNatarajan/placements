@@ -30,7 +30,9 @@ with st.expander("Add a drive"):
         deadline = st.date_input("Deadline", min_value=date.today())
         eligibility = st.text_input("Eligibility")
         source = st.text_input("Source (email, notice, etc.)")
-        submitted = st.form_submit_button("Post")
+        submitted = st.form_submit_button("Post", disabled=not can_post)
+        if not can_post:
+            st.caption("Only approved students can post drives.")
 
     if submitted:
         if not company.strip() or not role.strip():
